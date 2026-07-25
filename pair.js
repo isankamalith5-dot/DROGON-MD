@@ -34,7 +34,7 @@ const {
     prepareWAMessageMedia,
     generateWAMessageFromContent,
     S_WHATSAPP_NET
-} = require('@yaoii-bails/baileys');
+} = require('@whiskeysockets/baileys');
 
 const config = {
     AUTO_VIEW_STATUS: 'true',
@@ -96,7 +96,11 @@ const Session = mongoose.model('Session', SessionSchema);
 // MongoDB Connection
 async function connectMongoDB() {
     try {
-        const mongoUri = process.env.MONGO_URI || 'mongodb+srv://maliquotes6_db_user:FlDox4Qcie9JUzZ9@cluster0.bbsrc3v.mongodb.net/?appName=Cluster0';
+        const mongoUri = process.env.MONGO_URI;
+        if (!mongoUri) {
+            console.error('❌ MONGO_URI environment variable is not set. Add it in Heroku → Settings → Config Vars.');
+            throw new Error('MONGO_URI is missing');
+        }
         await mongoose.connect(mongoUri, {
             useNewUrlParser: true,
             useUnifiedTopology: true

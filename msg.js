@@ -2,7 +2,7 @@ const {
     proto,
     downloadContentFromMessage,
     getContentType
-} = require('@yaoii-bails/baileys')
+} = require('@whiskeysockets/baileys')
 const fs = require('fs')
 
 
